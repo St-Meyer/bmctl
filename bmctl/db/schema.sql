@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS benutzer (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    ssh_key TEXT NOT NULL,
+    role TEXT DEFAULT 'user'
+);
+
+CREATE TABLE IF NOT EXISTS netzwerke (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE,
+    subnet TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS maschinen (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    hostname TEXT NOT NULL UNIQUE,
+    mac TEXT NOT NULL UNIQUE,
+    ip TEXT NOT NULL,
+    netzwerk_id INTEGER NOT NULL,
+    FOREIGN KEY (netzwerk_id) REFERENCES netzwerke(id)
+);
+
